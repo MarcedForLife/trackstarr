@@ -1,6 +1,6 @@
 # Build stage: install the package under /out for the runtime stage to copy, so
 # pip and the source never reach the image.
-FROM alpine:3.24 AS build
+FROM alpine:3.25 AS build
 
 RUN apk add --no-cache python3 py3-pip
 WORKDIR /build
@@ -36,7 +36,7 @@ HEALTHCHECK --interval=10s --timeout=5s --start-period=5s --retries=3 \
 # Alpine's ffmpeg carries the native AAC encoder, which is all the downmixes
 # need. No hardware acceleration: the work is stream copies and is disk-bound.
 # mkvtoolnix is the command-line package, for editing a track's tags in place.
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache ffmpeg mkvtoolnix python3 tzdata
 COPY --from=build /out /
